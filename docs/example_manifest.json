@@ -1,0 +1,358 @@
+{
+  "schema": "quantum-chemistry-renderer-manifest",
+  "schema_version": "1.0",
+  "created": "2026-07-30T10:04:11",
+  "updated": "2026-07-30T10:12:47",
+
+  "_comment": "Abridged and path-sanitized example manifest. Long lists are trimmed; the structure and field names match what the add-on writes.",
+
+  "project": {
+    "name": "PdL1",
+    "root": "C:\\Users\\Example\\Documents\\QCR_Demo\\PdL1",
+    "inventory": {
+      "n_files_seen": 115,
+      "n_jobs": 14,
+      "n_cubes": 12,
+      "jobs": [
+        {
+          "stem": "PdL1_sp",
+          "role": "N",
+          "role_evidence": "87 atoms, charge 0, 352 electrons (reference)",
+          "orca": {
+            "orca_version": "6.1.1",
+            "normal_termination": true,
+            "charge": 0,
+            "multiplicity": 1,
+            "n_electrons": 352,
+            "unrestricted": false,
+            "level_of_theory": "PBE0-D3BJ/def2-SVP/def2-TZVP (gas phase)",
+            "n_atoms": 87,
+            "homo_index": 175,
+            "lumo_index": 176,
+            "gap_ev": 4.2409,
+            "charge_schemes": ["hirshfeld", "loewdin", "mulliken"],
+            "n_mayer_bonds": 92
+          }
+        },
+        {
+          "stem": "PdL1_fukui_Np1",
+          "role": "N+1",
+          "role_evidence": "one more electron (353) and charge -1"
+        },
+        {
+          "stem": "PdL1_fukui_Nm1",
+          "role": "N-1",
+          "role_evidence": "one fewer electron (351) and charge 1"
+        },
+        {
+          "stem": "PdL1_tddft",
+          "role": "tddft",
+          "role_evidence": "20 excited states in the output"
+        }
+      ],
+      "multiwfn_artifacts": {
+        "cdft": "CDFT.txt",
+        "cpprop": "CPprop.txt"
+      },
+      "capabilities": [
+        {
+          "id": "esp",
+          "label": "MEP / ESP mapped surface",
+          "status": "ready",
+          "sources": ["PdL1_density.cube", "PdL1_ESP.cube"],
+          "missing": []
+        },
+        {
+          "id": "spin_density",
+          "label": "Spin density",
+          "status": "can be generated",
+          "sources": ["PdL1_fukui_Nm1.gbw"],
+          "notes": ["Open-shell job(s) available: PdL1_fukui_Nm1, PdL1_fukui_Np1."]
+        }
+      ]
+    }
+  },
+
+  "environment": {
+      "addon_version": "1.3.0",
+    "blender_version": "5.0.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.11.13"
+  },
+
+  "external_tools": {
+    "orca_plot": {
+      "path": "C:\\ORCA_6.1.1\\orca_plot.exe",
+      "version": "6.1.1",
+      "auto_detected": true
+    },
+    "orca_2aim": {
+      "path": "C:\\ORCA_6.1.1\\orca_2aim.exe",
+      "version": "6.1.1",
+      "auto_detected": true
+    },
+    "multiwfn": {
+      "path": "C:\\Multiwfn\\Multiwfn_2026.7.15_bin_Win64\\Multiwfn.exe",
+      "version": "2026.7.15",
+      "auto_detected": true
+    }
+  },
+
+  "sources": [
+    {
+      "path": "C:\\...\\PdL1\\02_orca\\PdL1_sp.out",
+      "name": "PdL1_sp.out",
+      "roles": ["source"],
+      "size_bytes": 149965,
+      "modified": "2026-07-30T08:12:04",
+      "signature": "3f7c1a90b4e2d8615ca07f3e21bb94d0"
+    },
+    {
+      "path": "C:\\...\\PdL1\\02_orca\\PdL1_density.cube",
+      "name": "PdL1_density.cube",
+      "roles": ["density_cube"],
+      "size_bytes": 14174918,
+      "modified": "2026-07-30T08:31:52",
+      "signature": "b81d5e40c7a3926f10de44b7c2905af1"
+    },
+    {
+      "path": "C:\\...\\PdL1\\02_orca\\PdL1_ESP.cube",
+      "name": "PdL1_ESP.cube",
+      "roles": ["esp_cube"],
+      "size_bytes": 14174919,
+      "modified": "2026-07-30T08:33:10",
+      "signature": "6ac2f9138be05d47a1e3720c9f4db8e6"
+    },
+    {
+      "path": "C:\\...\\PdL1\\03_multiwfn\\CPprop.txt",
+      "name": "CPprop.txt",
+      "roles": ["source"],
+      "size_bytes": 679245,
+      "modified": "2026-07-30T08:55:01",
+      "signature": "d40b7e2af61c5938ba07e12d4f6c8a35"
+    }
+  ],
+
+  "commands": [
+    {
+      "argv": ["C:\\ORCA_6.1.1\\orca_plot.exe", "PdL1_sp.gbw", "-i"],
+      "cwd": "C:\\Users\\Example\\AppData\\Roaming\\Blender Foundation\\Blender\\5.0\\datafiles\\quantum_chem_renderer\\PdL1\\work\\orca_plot",
+      "stdin": "4\n80\n5\n7\n1\n1\n2\n175\n11\n12\n",
+      "returncode": 0,
+      "timed_out": false,
+      "duration_s": 41.732,
+      "outputs": ["PdL1_sp.mo175a.cube"],
+      "stdout_tail": " ... the gbw file was successfully read\n Output file: PdL1_sp.mo175a.cube\n",
+      "purpose": "generate mo cube",
+      "timestamp": "2026-07-30T10:05:02"
+    },
+    {
+      "argv": ["C:\\Multiwfn\\Multiwfn_2026.7.15_bin_Win64\\Multiwfn.exe", "PdL1_sp.wfn"],
+      "cwd": "C:\\...\\quantum_chem_renderer\\PdL1\\work\\qtaim",
+      "stdin": "2\n2\n3\n4\n8\n7\n0\n-5\n6\n0\n-10\nq\n",
+      "returncode": 0,
+      "timed_out": false,
+      "duration_s": 128.4,
+      "outputs": ["CPprop.txt", "paths.pdb"],
+      "stdout_tail": " Totally found 200 critical points\n",
+      "purpose": "QTAIM topology analysis",
+      "timestamp": "2026-07-30T10:07:55"
+    }
+  ],
+
+  "artifacts": [
+    {
+      "path": "C:\\...\\quantum_chem_renderer\\PdL1\\cube\\PdL1_sp_mo175_3d81f0a9c412.cube",
+      "name": "PdL1_sp_mo175_3d81f0a9c412.cube",
+      "kind": "cube",
+      "sources": ["PdL1_sp.gbw"],
+      "settings": {"kind": "mo", "orbital": 175, "operator": 0, "ngrid": 80},
+      "size_bytes": 7284510,
+      "created": "2026-07-30T10:05:44"
+    }
+  ],
+
+  "operations": [
+    {
+      "operation": "grid_resample",
+      "timestamp": "2026-07-30T10:09:12",
+      "source_shape": [100, 100, 100],
+      "target_shape": [100, 100, 100],
+      "source_origin_ang": [-15.8291, -9.6002, -26.6046],
+      "target_origin_ang": [-15.8291, -9.6002, -26.6046],
+      "voxels_outside_source": 0,
+      "fraction_outside": 0.0,
+      "fill_value": 0.0
+    },
+    {
+      "operation": "field_combination",
+      "timestamp": "2026-07-30T10:10:02",
+      "expression": "rho(N+1) - 2 rho(N) + rho(N-1)",
+      "kind": "dual_descriptor",
+      "resampling": []
+    }
+  ],
+
+  "figures": [
+    {
+      "path": "C:\\...\\figures\\PdL1_esp_d0.002_esp-0.0433_0.0433_front.png",
+      "name": "PdL1_esp_d0.002_esp-0.0433_0.0433_front.png",
+      "property": "ESP",
+      "settings": {
+        "filename_template": "{compound}_{property}{state}_{settings}",
+        "settings_tag": "d0.002_esp-0.0433_0.0433_front",
+        "dpi": 300,
+        "resolution": [2400, 1800]
+      },
+      "sources": ["PdL1_density.cube", "PdL1_ESP.cube"],
+      "legend": {},
+      "created": "2026-07-30T10:09:40"
+    }
+  ],
+
+  "validation": [
+    {
+      "check": "isosurface_manifold",
+      "passed": true,
+      "message": "non-manifold edges: 0",
+      "detail": {"boundary": 0, "manifold": 6762, "nonmanifold": 0},
+      "timestamp": "2026-07-30T10:09:39"
+    },
+    {
+      "check": "fukui_compatibility",
+      "passed": true,
+      "message": "",
+      "detail": {
+        "ok": true,
+        "blocking": [],
+        "warnings": [],
+        "details": {
+          "n_electrons_N": 352,
+          "levels_of_theory": {
+            "N": "PBE0-D3BJ/def2-SVP/def2-TZVP (gas phase)",
+            "N+1": "PBE0-D3BJ/def2-SVP/def2-TZVP (gas phase)",
+            "N-1": "PBE0-D3BJ/def2-SVP/def2-TZVP (gas phase)"
+          },
+          "N+1 vs N: rmsd_ang": 0.0,
+          "N-1 vs N: rmsd_ang": 0.0
+        }
+      },
+      "timestamp": "2026-07-30T10:10:02"
+    },
+    {
+      "check": "poincare_hopf",
+      "passed": false,
+      "message": "Poincare-Hopf sum = 2, expected 1. The critical-point search is incomplete or contains spurious points (NCP 87, BCP 99, RCP 14, CCP 0). Re-run the Multiwfn topology search including searches from triangle and pyramid centres.",
+      "detail": {"value": 2, "satisfied": false},
+      "timestamp": "2026-07-30T10:10:19"
+    }
+  ],
+
+  "notes": [],
+
+  "last_build": {
+    "property": "ESP",
+    "settings": {
+      "property_type": "ESP",
+      "active_job": "PdL1_sp",
+      "structure": {
+        "style": "LICORICE",
+        "use_mayer": true,
+        "mayer_threshold": 0.15,
+        "metal_needs_donor": true,
+        "orientation": "PLANE",
+        "show_hydrogens": true
+      },
+      "surface": {
+        "isovalue": 0.03,
+        "resolution": "FULL",
+        "material": "SOLID",
+        "smoothing": 0,
+        "crop_margin": 3.0
+      },
+      "esp": {
+        "density_isovalue": 0.002,
+        "colormap": "bwr_esp",
+        "unit": "AU",
+        "auto_range": true,
+        "lock_range": false,
+        "vmin": -0.0433,
+        "vmax": 0.0433
+      },
+      "render": {
+        "engine": "EEVEE",
+        "camera_type": "ORTHO",
+        "camera_view": "FRONT",
+        "view_transform": "STANDARD",
+        "background": "WHITE",
+        "resolution_x": 2400,
+        "resolution_y": 1800,
+        "dpi": 300,
+        "file_format": "PNG",
+        "color_depth": "16"
+      }
+    },
+    "result": {
+      "property": "ESP",
+      "structure": {
+        "n_atoms": 87,
+        "n_bonds": 92,
+        "bond_kinds": {"single": 75, "aromatic": 14, "coordination": 2, "partial": 1},
+        "bond_source": "mayer",
+        "style": "LICORICE"
+      },
+      "surface": {
+        "original_shape": [100, 100, 100],
+        "extraction_shape": [100, 100, 100],
+        "resolution_mode": "FULL",
+        "preview_factor": 1,
+        "isovalue": 0.002,
+        "colormap": "bwr_esp",
+        "range": [-0.0433, 0.0433],
+        "n_vertices": 24580,
+        "n_faces": 49156,
+        "surface_area_ang2": 612.44,
+        "enclosed_volume_ang3": 1043.27,
+        "mapped_value_min": -0.0612,
+        "mapped_value_max": 0.0587,
+        "clamped_low": 118,
+        "clamped_high": 64,
+        "sampling": "trilinear interpolation at surface vertices"
+      },
+      "esp_range": {
+        "vmin": -0.0433,
+        "vmax": 0.0433,
+        "unit": "AU",
+        "locked": false
+      },
+      "colorbar": {
+        "colormap": "bwr_esp",
+        "vmin": -0.0433,
+        "vmax": 0.0433,
+        "label": "ESP",
+        "unit": "hartree/e (a.u.)",
+        "negative_meaning": "\u2212 electron-rich",
+        "positive_meaning": "+ electron-poor"
+      },
+      "caption": "PBE0-D3BJ/def2-SVP/def2-TZVP (gas phase)   |   density isovalue 0.002 a.u.   |   ESP hartree/e (a.u.)",
+      "scene": {
+        "render": {
+          "engine": "BLENDER_EEVEE",
+          "samples": 64,
+          "resolution": [2400, 1800],
+          "dpi": 300,
+          "physical_size_mm": [203.2, 152.4],
+          "view_transform": "STANDARD",
+          "transparent_background": false
+        },
+        "camera": {
+          "view": "FRONT",
+          "type": "ORTHO",
+          "ortho_scale": 24.19,
+          "margin": 1.15,
+          "reserve_right": 0.17
+        }
+      }
+    }
+  }
+}

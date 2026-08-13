@@ -1,0 +1,47 @@
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Local Blender and smoke-test output
+smoke_out/
+gallery_mat/
+gallery_style/
+scripts_dev/
+*.blend
+*.blend1
+
+# Quantum-chemistry inputs and generated data must not be committed
+*.gbw
+*.densities
+*.densitiesinfo
+*.cube
+*.cub
+*.wfn
+*.wfx
+*.molden
+*.molden.input
+*.hess
+*.tmp
+*.log
+
+# Local work areas
+work/
+

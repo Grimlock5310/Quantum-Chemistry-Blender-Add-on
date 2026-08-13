@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Quantum Chemistry Renderer in published work, please cite this software and the external computational chemistry programs used in your workflow."
+title: "Quantum Chemistry Renderer"
+type: software
+authors:
+  - family-names: Davis
+    given-names: Tyler
+    affiliation: "Department of Chemistry and Physics, Louisiana State University Shreveport"
+version: 1.3.0
+date-released: 2026-07-31
+license: GPL-3.0-or-later
+repository-code: "https://github.com/Grimlock5310/Quantum-Chemistry-Renderer"
+keywords:
+  - Blender
+  - ORCA
+  - Multiwfn
+  - computational chemistry
+  - molecular visualization
+  - scientific visualization
+

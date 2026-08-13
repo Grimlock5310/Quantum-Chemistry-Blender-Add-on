@@ -1,0 +1,22 @@
+{
+  "image": "08_nci.png",
+  "pixels": [
+    1100,
+    850
+  ],
+  "dpi": 300,
+  "physical_size_mm": [
+    93.13,
+    71.97
+  ],
+  "physical_size_in": [
+    3.667,
+    2.833
+  ],
+  "color_depth": "16",
+  "transparent_background": false,
+  "view_transform": "STANDARD",
+  "engine": "EEVEE",
+  "samples": 24,
+  "render_seconds": 0.4
+}
